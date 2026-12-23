@@ -7,8 +7,8 @@ from typing import Optional
 from typing import Tuple
 
 import attr
-from PyQt5.QtCore import pyqtSignal
-from PyQt5.QtTest import QTest
+from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtTest import QTest
 
 
 @contextmanager

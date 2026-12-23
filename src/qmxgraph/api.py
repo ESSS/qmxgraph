@@ -1005,16 +1005,16 @@ class QmxGraphApi(object):
 def _capture_critical_log_messages() -> Generator[List[str], None, None]:
     """
     Installs a handler for the internal Qt warnings system capturing messages
-    of type QtCriticalMsg. The context manager returns a list of captured messages,
+    of type `QtMsgType.QtCriticalMsg`. The context manager returns a list of captured messages,
     which can be inspected after the context manager ends.
     """
-    from PyQt5.QtCore import QtCriticalMsg
-    from PyQt5.QtCore import qInstallMessageHandler
+    from PyQt6.QtCore import qInstallMessageHandler
+    from PyQt6.QtCore import QtMsgType
 
     messages = []
 
     def handle_message(msg_type, context, message):
-        if msg_type == QtCriticalMsg:
+        if msg_type == QtMsgType.QtCriticalMsg:
             messages.append(message)
 
     previous_handler = qInstallMessageHandler(handle_message)

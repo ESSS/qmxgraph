@@ -4,9 +4,9 @@ We all love "hello world" examples =)
 
 import sys
 
-from PyQt5 import QtWidgets
-from PyQt5.QtCore import QSize
-from PyQt5.QtWidgets import QMainWindow
+from PyQt6 import QtWidgets
+from PyQt6.QtCore import QSize
+from PyQt6.QtWidgets import QMainWindow
 
 from qmxgraph.widget import QmxGraph
 
@@ -35,4 +35,4 @@ if __name__ == "__main__":
     app = QtWidgets.QApplication(sys.argv)
     mainWin = HelloWorldWindow()
     mainWin.show()
-    sys.exit(app.exec_())
+    sys.exit(app.exec())

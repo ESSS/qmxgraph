@@ -19,17 +19,18 @@ jinja2 = ">=2.10" # From: qmxgraph
 oop-ext = "*" # From: qmxgraph
 pip = "*" # From: qmxgraph
 pre-commit = "*" # From: qmxgraph
-pyqt = ">=5.12,<6.0" # From: qmxgraph
-pyqtwebengine = "*" # From: qmxgraph
+pyqt6 = ">=6.11" # From: qmxgraph
+pyqt6-webengine = ">=6.11" # From: qmxgraph
 typing_extensions = "*" # From: qmxgraph
-
-[target.unix.activation.env] # Managed by devenv
-MYPYPATH = "${PIXI_PROJECT_ROOT}/src:${MYPYPATH}"
-PYTHONPATH = "${PIXI_PROJECT_ROOT}/src:${PYTHONPATH}"
 
 [target.win.activation.env] # Managed by devenv
 MYPYPATH = "%PIXI_PROJECT_ROOT%/src;%MYPYPATH%"
 PYTHONPATH = "%PIXI_PROJECT_ROOT%/src;%PYTHONPATH%"
+QTWEBENGINE_DISABLE_SANDBOX = "1"
+
+[target.unix.activation.env] # Managed by devenv
+MYPYPATH = "${PIXI_PROJECT_ROOT}/src:${MYPYPATH}"
+PYTHONPATH = "${PIXI_PROJECT_ROOT}/src:${PYTHONPATH}"
 
 [feature.test.dependencies] # Managed by devenv
 cherrypy = ">=18.0.0" # From: qmxgraph
