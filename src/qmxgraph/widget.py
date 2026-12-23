@@ -10,23 +10,23 @@ from typing import DefaultDict
 from typing import List
 
 from oop_ext.foundation.callback import Callback
-from PyQt5.QtCore import pyqtSignal
-from PyQt5.QtCore import pyqtSlot
-from PyQt5.QtCore import QDataStream
-from PyQt5.QtCore import QEvent
-from PyQt5.QtCore import QIODevice
-from PyQt5.QtCore import QObject
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QPainter
-from PyQt5.QtWebChannel import QWebChannel
-from PyQt5.QtWidgets import QApplication
-from PyQt5.QtWidgets import QDialog
-from PyQt5.QtWidgets import QGridLayout
-from PyQt5.QtWidgets import QShortcut
-from PyQt5.QtWidgets import QSizePolicy
-from PyQt5.QtWidgets import QStyle
-from PyQt5.QtWidgets import QStyleOption
-from PyQt5.QtWidgets import QWidget
+from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtCore import pyqtSlot
+from PyQt6.QtCore import QDataStream
+from PyQt6.QtCore import QEvent
+from PyQt6.QtCore import QIODevice
+from PyQt6.QtCore import QObject
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPainter
+from PyQt6.QtGui import QShortcut
+from PyQt6.QtWebChannel import QWebChannel
+from PyQt6.QtWidgets import QApplication
+from PyQt6.QtWidgets import QDialog
+from PyQt6.QtWidgets import QGridLayout
+from PyQt6.QtWidgets import QSizePolicy
+from PyQt6.QtWidgets import QStyle
+from PyQt6.QtWidgets import QStyleOption
+from PyQt6.QtWidgets import QWidget
 
 from ._web_view import QWebViewWithDragDrop
 from ._web_view import ViewState
@@ -122,7 +122,7 @@ class QmxGraph(QWidget):
 
         self._web_view = QWebViewWithDragDrop()
         self._web_view.on_finalize_graph_load.Register(self._finalize_graph)
-        self._web_view.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self._web_view.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
         self._error_bridge = ErrorHandlingBridge()
         self._events_bridge = EventsBridge()
@@ -202,14 +202,14 @@ class QmxGraph(QWidget):
         A simple override to the `QWidget.paintEvent` required so the QSS
         rules have effect over `QWidget` subclasses.
 
-        From: http://doc.qt.io/qt-5/stylesheet-reference.html#qwidget-widget
+        From: http://doc.qt.io/qt-6/stylesheet-reference.html#qwidget-widget
 
-        :type paint_event: PyQt5.QtGui.QPaintEvent
+        :type paint_event: PyQt6.QtGui.QPaintEvent
         """
         opt = QStyleOption()
         opt.initFrom(self)
         p = QPainter(self)
-        self.style().drawPrimitive(QStyle.PE_Widget, opt, p, self)
+        self.style().drawPrimitive(QStyle.PrimitiveElement.PE_Widget, opt, p, self)
 
     def call_once_when_loaded(self, function: Callable[[], None]) -> None:
         """
@@ -347,15 +347,15 @@ class QmxGraph(QWidget):
         if not self._inspector_dialog:
             dialog = self._inspector_dialog = QDialog(self)
             dialog.setWindowTitle("Web Inspector")
-            dialog.setWindowFlags(dialog.windowFlags() | Qt.WindowMaximizeButtonHint)
+            dialog.setWindowFlags(dialog.windowFlags() | Qt.WindowType.WindowMaximizeButtonHint)
             dialog.resize(800, 600)
             layout = QGridLayout(dialog)
             layout.setContentsMargins(0, 0, 0, 0)  # no margin to web view
 
-            from PyQt5.QtWebEngineWidgets import QWebEngineView
+            from PyQt6.QtWebEngineWidgets import QWebEngineView
 
             inspector = QWebEngineView(dialog)
-            inspector.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+            inspector.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
             self._web_view.page().setDevToolsPage(inspector.page())
             inspector.setVisible(True)
             layout.addWidget(inspector)
@@ -464,7 +464,7 @@ class QmxGraph(QWidget):
         """
         data = event.mimeData().data(constants.QGRAPH_DD_MIME_TYPE)
         if not data.isNull():
-            data_stream = QDataStream(data, QIODevice.ReadOnly)
+            data_stream = QDataStream(data, QIODevice.OpenModeFlag.ReadOnly)
             parsed = json.loads(data_stream.readString().decode("utf8"))
 
             # Refer to `mime.py` for docs about format
@@ -472,8 +472,8 @@ class QmxGraph(QWidget):
             if version not in (1, 2):
                 raise ValueError("Unsupported version of QmxGraph MIME data: {}".format(version))
 
-            x = event.pos().x()
-            y = event.pos().y()
+            x = event.position().toPoint().x()
+            y = event.position().toPoint().y()
 
             if version in (1, 2):
                 vertices = parsed.get("vertices", [])
@@ -524,7 +524,7 @@ def _make_async_pyqt_slot(slot_name, signal_name, parameters):
 
 class _AsyncSignalEvent(QEvent):
     def __init__(self, signal_name: str, args: Any):
-        super().__init__(QEvent.User)
+        super().__init__(QEvent.Type.User)
         self.signal_name = signal_name
         self.args = args
 
@@ -578,7 +578,7 @@ class DelayedSignalsBridge(QObject):
 
     def event(self, event: QEvent) -> bool:
         if isinstance(event, _AsyncSignalEvent):
-            from PyQt5 import sip
+            from PyQt6 import sip
 
             assert not sip.isdeleted(self), f"{self} is deleted!"
             signal = getattr(self, event.signal_name)

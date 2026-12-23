@@ -56,10 +56,10 @@ def create_qt_mime_data(data):
     :rtype: QMimeData
     :return: MIME data in QmxGraph format.
     """
-    from PyQt5.QtCore import QByteArray, QDataStream, QIODevice, QMimeData
+    from PyQt6.QtCore import QByteArray, QDataStream, QIODevice, QMimeData
 
     item_data = QByteArray()
-    data_stream = QDataStream(item_data, QIODevice.WriteOnly)
+    data_stream = QDataStream(item_data, QIODevice.OpenModeFlag.WriteOnly)
 
     qgraph_mime = {
         "version": qmxgraph.constants.QGRAPH_DD_MIME_VERSION,

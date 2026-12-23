@@ -5,13 +5,13 @@ from enum import Enum
 from typing import Any
 
 from oop_ext.foundation.callback import Callback
-from PyQt5 import QtPrintSupport  # noqa
-from PyQt5.QtCore import pyqtSignal
-from PyQt5.QtCore import QEvent
-from PyQt5.QtCore import QUrl
-from PyQt5.QtGui import QCloseEvent
-from PyQt5.QtWebChannel import QWebChannel
-from PyQt5.QtWebEngineWidgets import QWebEngineView
+from PyQt6 import QtPrintSupport  # noqa
+from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtCore import QEvent
+from PyQt6.QtCore import QUrl
+from PyQt6.QtGui import QCloseEvent
+from PyQt6.QtWebChannel import QWebChannel
+from PyQt6.QtWebEngineWidgets import QWebEngineView
 
 from qmxgraph.configuration import GraphOptions
 from qmxgraph.configuration import GraphStyles

@@ -12,14 +12,19 @@ jinja2 = ">=2.10"
 oop-ext = "*"
 pip = "*"
 pre-commit = "*"
-pyqt = ">=5.12,<6.0"
-pyqtwebengine = "*"
+pyqt6 = ">=6.11"
+pyqt6-webengine = ">=6.11"
 # Needed by oop-ext, whose conda-forge package doesn't declare it.
 typing_extensions = "*"
 
 [devenv.env-vars]
 PYTHONPATH = ["${{ devenv_project_dir }}/src"]
 MYPYPATH = ["${{ devenv_project_dir }}/src"]
+
+[devenv.target.win.env-vars]
+# conda-forge installs `QtWebEngineProcess.exe` away from Qt's DLLs, which it finds through `PATH`,
+# but Chromium's sandbox clears `PATH`.
+QTWEBENGINE_DISABLE_SANDBOX = "1"
 
 [devenv.feature.test.dependencies]
 cherrypy = ">=18.0.0"

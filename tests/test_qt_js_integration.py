@@ -5,15 +5,16 @@ from contextlib import nullcontext
 from functools import partial
 
 import pytest
-from PyQt5.QtCore import QByteArray
-from PyQt5.QtCore import QDataStream
-from PyQt5.QtCore import QIODevice
-from PyQt5.QtCore import QMimeData
-from PyQt5.QtCore import QPoint
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QDragEnterEvent
-from PyQt5.QtGui import QDragMoveEvent
-from PyQt5.QtGui import QDropEvent
+from PyQt6.QtCore import QByteArray
+from PyQt6.QtCore import QDataStream
+from PyQt6.QtCore import QIODevice
+from PyQt6.QtCore import QMimeData
+from PyQt6.QtCore import QPoint
+from PyQt6.QtCore import QPointF
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QDragEnterEvent
+from PyQt6.QtGui import QDragMoveEvent
+from PyQt6.QtGui import QDropEvent
 from pytest_mock import MockFixture
 from pytestqt.exceptions import TimeoutError as pytestqt_TimeoutError
 
@@ -314,7 +315,7 @@ def test_web_inspector(loaded_graph, mocker) -> None:
     :type loaded_graph: qmxgraph.widget.qmxgraph
     :type mocker: pytest_mock.MockFixture
     """
-    from PyQt5.QtWidgets import QDialog
+    from PyQt6.QtWidgets import QDialog
 
     mocker.patch.object(QDialog, "show")
     mocker.patch.object(QDialog, "hide")
@@ -463,7 +464,7 @@ def test_drag_drop_invalid_mime_type(loaded_graph, drag_drop_events) -> None:
     :type drag_drop_events: DragDropEventsFactory
     """
     item_data = QByteArray()
-    data_stream = QDataStream(item_data, QIODevice.WriteOnly)
+    data_stream = QDataStream(item_data, QIODevice.OpenModeFlag.WriteOnly)
     data_stream.writeString(
         json.dumps('<?xml version="1.0"?><message>Hello World!</message>').encode("utf8")
     )
@@ -744,8 +745,14 @@ class DragDropEventsFactory(object):
     def _create_dd_event(self, event_type, position, mime_data):
         # just a sensible position to those test this is useless
         position = position or (100, 100)
-        dd_args = QPoint(*position), Qt.MoveAction, mime_data, Qt.LeftButton, Qt.NoModifier
-        dd_event = event_type(*dd_args)
+        point_type = QPointF if event_type is QDropEvent else QPoint
+        dd_event = event_type(
+            point_type(*position),
+            Qt.DropAction.MoveAction,
+            mime_data,
+            Qt.MouseButton.LeftButton,
+            Qt.KeyboardModifier.NoModifier,
+        )
         self.mocker.spy(dd_event, "acceptProposedAction")
         self.mocker.spy(dd_event, "ignore")
         return dd_event

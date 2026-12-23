@@ -5,14 +5,14 @@ This is similar to the hello world sample.
 
 import sys
 
-from PyQt5 import QtWidgets
-from PyQt5.QtCore import QSize
-from PyQt5.QtGui import QDrag
-from PyQt5.QtWidgets import QGridLayout
-from PyQt5.QtWidgets import QMainWindow
-from PyQt5.QtWidgets import QPushButton
-from PyQt5.QtWidgets import QVBoxLayout
-from PyQt5.QtWidgets import QWidget
+from PyQt6 import QtWidgets
+from PyQt6.QtCore import QSize
+from PyQt6.QtGui import QDrag
+from PyQt6.QtWidgets import QGridLayout
+from PyQt6.QtWidgets import QMainWindow
+from PyQt6.QtWidgets import QPushButton
+from PyQt6.QtWidgets import QVBoxLayout
+from PyQt6.QtWidgets import QWidget
 
 import qmxgraph.mime
 from qmxgraph.widget import QmxGraph
@@ -57,7 +57,7 @@ class DragButton(QPushButton):
         # drag.setPixmap(self.icon().pixmap(w, h))
         # # Position of the image where the mouse is centered.
         # drag.setHotSpot(QPoint(w // 2, h // 2)
-        drag.exec_()
+        drag.exec()
 
 
 class DragAndDropWindow(QMainWindow):
@@ -134,4 +134,4 @@ if __name__ == "__main__":
     app = QtWidgets.QApplication(sys.argv)
     mainWin = DragAndDropWindow()
     mainWin.show()
-    sys.exit(app.exec_())
+    sys.exit(app.exec())

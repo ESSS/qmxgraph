@@ -17,13 +17,13 @@ def render_embedded_html(options, styles, stencils, mxgraph_path, own_path):
     :rtype: str
     :return: HTML contents necessary to load graph drawing widget page.
     """
-    from PyQt5.QtCore import QFile
+    from PyQt6.QtCore import QFile
 
     html_file = QFile(own_path + "/graph.html")
 
-    from PyQt5.QtCore import QIODevice
+    from PyQt6.QtCore import QIODevice
 
-    if not html_file.open(QIODevice.ReadOnly | QIODevice.Text):
+    if not html_file.open(QIODevice.OpenModeFlag.ReadOnly | QIODevice.OpenModeFlag.Text):
         assert False
 
     try:
